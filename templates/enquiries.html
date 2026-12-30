@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}My enquiries | Apex Buildworks{% endblock %}
+{% block content %}
+<section class="wrap inner-page"><div class="page-heading"><div><div class="section-tag"><span></span> CUSTOMER PORTAL</div><h1>My project enquiries</h1><p class="subtle">Welcome, {{ user.name }}. Track your sample enquiries and administrator responses.</p></div><a class="button primary" href="{{ url_for('home') }}#contact">+ New enquiry</a></div>
+<div class="enquiry-list">{% for e in enquiries %}<article class="enquiry-card"><div class="enquiry-top"><div><span class="minor">Enquiry #{{ e.id }} · {{ e.created.strftime('%d %b %Y') }}</span><h2>{{ e.project_type }}</h2></div><span class="status-pill status-{{ e.status|lower|replace(' ','-') }}">{{ e.status }}</span></div><dl class="request-meta"><div><dt>Location</dt><dd>{{ e.location }}</dd></div><div><dt>Estimated budget</dt><dd>{{ e.budget or 'Not specified' }}</dd></div></dl><p class="preserve">{{ e.message }}</p><div class="response-box"><strong>Administrator response</strong><p class="preserve">{{ e.reply or 'No response yet. Check back for an update.' }}</p></div></article>{% else %}<div class="empty"><h2>No project enquiries yet</h2><p>Submit a demo project brief to get started.</p><a href="{{ url_for('home') }}#contact" class="button primary">Start a project</a></div>{% endfor %}</div>
+</section>
+{% endblock %}

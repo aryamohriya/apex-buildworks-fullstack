@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}Error {{ error.code }} | Apex{% endblock %}{% block content %}<section class="wrap inner-page"><div class="empty"><h1>{{ error.code }} · {{ error.name }}</h1><p>{{ error.description }}</p><a href="{{ url_for('home') }}" class="button primary">Return home</a></div></section>{% endblock %}

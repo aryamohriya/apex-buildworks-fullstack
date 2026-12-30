@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Administrator sign-in' if mode=='admin' else 'Create account' if mode=='register' else 'Sign in' }} | Apex Buildworks{% endblock %}
+{% block content %}
+<section class="wrap auth-wrap"><div class="auth-layout">
+<div class="auth-art"><div class="section-tag"><span></span> APEX BUILDWORKS</div><h1>Build your<br><em>next chapter.</em></h1><p>{{ 'Manage your construction company demonstration.' if mode=='admin' else 'Start a project, share your vision and follow its progress.' }}</p></div>
+<div class="auth-panel"><div class="section-tag"><span></span> {{ 'ADMIN ACCESS' if mode=='admin' else 'CUSTOMER ACCOUNT' }}</div><h2>{{ 'Admin sign-in' if mode=='admin' else 'Create account' if mode=='register' else 'Welcome back' }}</h2><p class="subtle">{{ 'Use the administrator credentials from setup.' if mode=='admin' else 'Use a made-up email and a disposable password for this educational project.' }}</p>
+{% if mode!='admin' %}<div class="auth-tabs"><a class="{{ 'selected' if mode=='login' }}" href="{{ url_for('login') }}">Sign in</a><a class="{{ 'selected' if mode=='register' }}" href="{{ url_for('register') }}">Sign up</a></div>{% endif %}
+<form class="form-fields" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if mode=='register' %}<label>Display name<input name="name" maxlength="80" required placeholder="Sample name" value="{{ request.form.get('name','') }}"></label>{% endif %}
+<label>Email address<input type="email" name="email" maxlength="200" autocomplete="username" required placeholder="you@example.com" value="{{ request.form.get('email','') }}"></label>
+<label>Password<input type="password" name="password" maxlength="128" {% if mode=='register' %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %} required placeholder="Enter password"></label>
+{% if mode=='register' %}<label>Confirm password<input type="password" name="confirm" maxlength="128" minlength="8" autocomplete="new-password" required placeholder="Repeat password"></label>{% endif %}
+<button class="button primary full" type="submit">{{ 'Create account' if mode=='register' else 'Sign in' }}</button></form>
+<div class="auth-footer"><a href="{{ url_for('login' if mode=='admin' else 'admin_login') }}">{{ 'Customer sign-in' if mode=='admin' else 'Administrator sign-in' }} ↗</a></div></div></div></section>
+{% endblock %}
